@@ -1,0 +1,151 @@
+<Window x:Class="BiliToolsGUI.Wpf.BatchRuleDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:BiliToolsGUI.Wpf.Controls"
+        Title="一键处理规则"
+        Width="540"
+        SizeToContent="Height"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource PanelBrush}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="50" ResizeBorderThickness="0" GlassFrameThickness="0"
+                      CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource LineBrush}"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1">
+                <Grid Margin="20,0,8,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="30" Height="30" CornerRadius="8"
+                                Background="{DynamicResource BlueSoftBrush}">
+                            <controls:Icon Data="{StaticResource IcoCheck}" Width="14" Height="14"
+                                           Foreground="{DynamicResource Blue600Brush}"
+                                           StrokeThickness="2.2" />
+                        </Border>
+                        <TextBlock Text="一键处理规则" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource InkBrush}"
+                                   VerticalAlignment="Center" Margin="10,0,0,0" />
+                    </StackPanel>
+                    <Button Style="{StaticResource CaptionButtonClose}" HorizontalAlignment="Right"
+                            VerticalAlignment="Center" Click="Close_Click"
+                            WindowChrome.IsHitTestVisibleInChrome="True"
+                            ToolTip="关闭" AutomationProperties.Name="关闭"
+                            AutomationProperties.AutomationId="BatchRuleCloseButton">
+                        <controls:Icon Data="{StaticResource IcoX}" Width="12" Height="12"
+                                       StrokeThickness="1.6" />
+                    </Button>
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Row="1" Margin="22,18,22,6">
+                <TextBlock x:Name="ScopeText" FontSize="12.5" Foreground="{DynamicResource Ink2Brush}"
+                           TextWrapping="Wrap" LineHeight="20" />
+
+                <TextBlock Text="文件命名" FontSize="12.5" FontWeight="SemiBold"
+                           Foreground="{DynamicResource Ink2Brush}" Margin="0,18,0,7" />
+                <Border Background="{DynamicResource SegBgBrush}" CornerRadius="8" Padding="3">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <RadioButton x:Name="DefaultNameRadio" Style="{StaticResource SegRadio}"
+                                     GroupName="RuleNaming" Content="默认数字文件名" IsChecked="True"
+                                     Margin="1,0" AutomationProperties.AutomationId="RuleDefaultName" />
+                        <RadioButton x:Name="FillNameRadio" Grid.Column="1" Style="{StaticResource SegRadio}"
+                                     GroupName="RuleNaming" Content="一键填充文件名"
+                                     Margin="1,0" AutomationProperties.AutomationId="RuleFillName" />
+                    </Grid>
+                </Border>
+                <TextBlock Text="默认数字文件名使用缓存文件夹编号；一键填充文件名使用视频标题，并自动清理非法字符。"
+                           FontSize="11" Foreground="{DynamicResource Ink3Brush}"
+                           TextWrapping="Wrap" Margin="0,6,0,0" />
+
+                <TextBlock Text="输出内容" FontSize="12.5" FontWeight="SemiBold"
+                           Foreground="{DynamicResource Ink2Brush}" Margin="0,16,0,7" />
+                <Border Background="{DynamicResource SegBgBrush}" CornerRadius="8" Padding="3">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <RadioButton x:Name="AudioModeRadio" Style="{StaticResource SegRadio}"
+                                     GroupName="RuleOutputMode" Content="仅音频" IsChecked="True"
+                                     Checked="ModeRadio_Checked" Margin="1,0"
+                                     AutomationProperties.AutomationId="RuleModeAudio" />
+                        <RadioButton x:Name="VideoModeRadio" Grid.Column="1" Style="{StaticResource SegRadio}"
+                                     GroupName="RuleOutputMode" Content="仅视频"
+                                     Checked="ModeRadio_Checked" Margin="1,0"
+                                     AutomationProperties.AutomationId="RuleModeVideo" />
+                        <RadioButton x:Name="MixModeRadio" Grid.Column="2" Style="{StaticResource SegRadio}"
+                                     GroupName="RuleOutputMode" Content="合并"
+                                     Checked="ModeRadio_Checked" Margin="1,0"
+                                     AutomationProperties.AutomationId="RuleModeMix" />
+                    </Grid>
+                </Border>
+
+                <Grid Margin="0,16,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="输出格式" FontSize="12.5" FontWeight="SemiBold"
+                               Foreground="{DynamicResource Ink2Brush}" VerticalAlignment="Center"
+                               Margin="0,0,14,0" />
+                    <ComboBox x:Name="FormatBox" Grid.Column="1" Width="180" HorizontalAlignment="Left"
+                              Style="{StaticResource AppComboBox}" IsEditable="True"
+                              AutomationProperties.Name="输出格式"
+                              AutomationProperties.AutomationId="RuleFormatCombo" />
+                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2"
+                               Text="可手动输入格式名称（如 mp4、mkv、mp3、flac）；合并输出的容器格式也使用这里填写的扩展名。"
+                               FontSize="11" Foreground="{DynamicResource Ink3Brush}"
+                               TextWrapping="Wrap" Margin="0,6,0,0" />
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                    <TextBlock Text="删除字节" FontSize="12.5" FontWeight="SemiBold"
+                               Foreground="{DynamicResource Ink2Brush}" VerticalAlignment="Center"
+                               Margin="0,0,14,0" />
+                    <TextBox x:Name="DeleteByteBox" Width="100" HorizontalAlignment="Left"
+                             Text="9" TextChanged="DeleteByteBox_TextChanged" MaxLength="9"
+                             AutomationProperties.Name="删除文件头字节数"
+                             AutomationProperties.AutomationId="RuleDeleteByteBox" />
+                    <TextBlock Text="默认 9；一般保持 9（B 站 m4s 的 9 字节文件头）。"
+                               FontSize="11" Foreground="{DynamicResource Ink3Brush}"
+                               VerticalAlignment="Center" Margin="12,0,0,0" />
+                </StackPanel>
+            </StackPanel>
+
+            <Border Grid.Row="2" Background="{DynamicResource SubtleBgBrush}"
+                    BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0"
+                    Padding="20,12,20,14">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource GhostButton}" Content="取消" Width="86" Height="38"
+                            IsCancel="True" Margin="0,0,8,0"
+                            AutomationProperties.AutomationId="BatchRuleCancelButton" />
+                    <Button x:Name="ApplyButton" Style="{StaticResource PrimaryButton}" Content="应用规则" Width="112"
+                            Height="38" IsDefault="True" Click="Apply_Click"
+                            AutomationProperties.AutomationId="BatchRuleApplyButton" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

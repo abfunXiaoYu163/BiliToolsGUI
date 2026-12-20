@@ -1,0 +1,15 @@
+# Repository root: publish only the WPF project source and repository docs.
+/*
+!/.gitignore
+!/README.md
+!/BiliToolsGUI.Wpf.sln
+!/BiliToolsGUI.Wpf/
+
+# Local build output and user-specific files
+/BiliToolsGUI.Wpf/bin/
+/BiliToolsGUI.Wpf/obj/
+/BiliToolsGUI.Wpf/.vs/
+/BiliToolsGUI.Wpf/config.json
+/BiliToolsGUI.Wpf/ffmpeg.exe
+*.user
+*.suo
