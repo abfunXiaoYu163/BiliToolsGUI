@@ -6,6 +6,8 @@
 
 本项目以 **GNU General Public License v3.0 or later（GPL-3.0-or-later）** 发布。
 
+作者 B 站主页：<https://space.bilibili.com/1437053299>
+
 ## 功能特性
 
 - 浏览、搜索、筛选和批量勾选本地缓存视频
