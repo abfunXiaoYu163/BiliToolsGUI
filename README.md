@@ -4,6 +4,8 @@
 
 > 本仓库包含新 WPF 版本源码；早期 WinForms/VB.NET 版本未包含。
 
+本项目以 **GNU General Public License v3.0 or later（GPL-3.0-or-later）** 发布。
+
 ## 功能特性
 
 - 浏览、搜索、筛选和批量勾选本地缓存视频
@@ -37,6 +39,8 @@
 
 构建前可把 `ffmpeg.exe` 放到 `BiliToolsGUI.Wpf/ffmpeg.exe`，项目会自动复制到输出目录；也可以直接放到最终 `.exe` 所在目录。
 
+**官方仓库和 Release 都不分发 FFmpeg 二进制**；FFmpeg 由用户自行获取。第三方许可与合规说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
 `ffmpeg.exe` 必须支持读取输入音视频并使用 `-codec copy` 进行封装；是否启用 CUDA、QSV 等硬件加速取决于你使用的 FFmpeg 构建和显卡驱动。当前处理流程以兼容性优先，使用普通软件转码/封装命令。
 
 ### 路径要求
@@ -44,6 +48,17 @@
 缓存目录、输出目录不能包含空格或非法路径字符；项目会按 ffmpeg 命令行要求进行校验。
 
 ## 快速开始
+
+### 下载 Release
+
+可以在 [Releases](https://github.com/abfunXiaoYu163/BiliToolsGUI/releases) 下载 Windows x64 的预编译包。预编译包需要：
+
+- .NET 9 Desktop Runtime
+- 用户自行准备并放到程序目录的 `ffmpeg.exe`
+
+预编译包不会包含 FFmpeg，具体说明见第三方组件声明。
+
+### 从源码构建
 
 ```powershell
 git clone https://github.com/abfunXiaoYu163/BiliToolsGUI.git
@@ -134,4 +149,12 @@ BiliToolsGUI.Wpf/
 
 ## 许可证
 
-本仓库暂未声明开源许可证；如需二次分发或公开发布，请先补充合适的 LICENSE。
+Copyright (C) 2026 abfunXiaoYu163
+
+本项目采用 **GNU General Public License v3.0 or later（GPL-3.0-or-later）**。完整许可证文本见 [LICENSE](LICENSE)。
+
+本程序是自由软件：你可以依据自由软件基金会发布的 GNU 通用公共许可证第 3 版或更高版本的条款重新分发和/或修改它。
+
+本程序按“现有状态”分发，不附带任何明示或默示的担保，包括但不限于对适销性或特定用途适用性的担保。详细信息请参见 GNU 通用公共许可证。
+
+第三方组件（尤其是 FFmpeg）的许可说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。FFmpeg 不随本项目的官方仓库或 Release 分发。
