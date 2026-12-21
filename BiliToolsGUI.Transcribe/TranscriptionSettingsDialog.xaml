@@ -1,0 +1,196 @@
+<Window x:Class="BiliToolsGUI.Transcribe.TranscriptionSettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:BiliToolsGUI.Transcribe.Controls"
+        Title="转写设置"
+        Width="680"
+        Height="680"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource PanelBrush}"
+        FontFamily="Microsoft YaHei UI"
+        FontSize="13"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="50" ResizeBorderThickness="0" GlassFrameThickness="0"
+                      CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource LineBrush}"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1">
+                <Grid Margin="20,0,8,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="30" Height="30" CornerRadius="8"
+                                Background="{DynamicResource BlueSoftBrush}">
+                            <controls:Icon Data="{StaticResource IcoSettings}" Width="15" Height="15"
+                                           Foreground="{DynamicResource Blue600Brush}" />
+                        </Border>
+                        <TextBlock Text="转写与敏感词设置" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource InkBrush}"
+                                   VerticalAlignment="Center" Margin="10,0,0,0" />
+                    </StackPanel>
+                    <Button Style="{StaticResource CaptionButtonClose}" HorizontalAlignment="Right"
+                            VerticalAlignment="Center" Click="Close_Click"
+                            WindowChrome.IsHitTestVisibleInChrome="True"
+                            ToolTip="关闭" AutomationProperties.Name="关闭"
+                            AutomationProperties.AutomationId="TranscriptionSettingsCloseButton">
+                        <controls:Icon Data="{StaticResource IcoX}" Width="12" Height="12"
+                                       StrokeThickness="1.6" />
+                    </Button>
+                </Grid>
+            </Border>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="22,18,22,10">
+                    <TextBlock Text="外部程序与模型" FontSize="13.5" FontWeight="SemiBold"
+                               Foreground="{DynamicResource InkBrush}" />
+                    <TextBlock Text="FFmpeg 与 whisper.cpp 都由用户自行准备，本程序不随包分发。whisper.cpp 请下载 Windows 发行包并保留 whisper-cli.exe 及同目录 DLL。"
+                               FontSize="12" Foreground="{DynamicResource Ink3Brush}"
+                               TextWrapping="Wrap" LineHeight="19" Margin="0,6,0,0" />
+
+                    <TextBlock Text="FFmpeg 程序（ffmpeg.exe）" Style="{StaticResource FieldLabelStyle}"
+                               Margin="0,14,0,5" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="FfmpegBox" AutomationProperties.Name="FFmpeg 程序路径"
+                                 AutomationProperties.AutomationId="FfmpegBox" />
+                        <Button Grid.Column="1" Style="{StaticResource SoftButton}" Content="浏览…"
+                                Width="78" Height="34" Margin="8,0,0,0"
+                                Click="BrowseFfmpeg_Click"
+                                AutomationProperties.AutomationId="BrowseFfmpegButton" />
+                    </Grid>
+
+                    <TextBlock Text="Whisper 程序（whisper-cli.exe）" Style="{StaticResource FieldLabelStyle}"
+                               Margin="0,12,0,5" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="WhisperExeBox" AutomationProperties.Name="Whisper 程序路径"
+                                 AutomationProperties.AutomationId="WhisperExeBox" />
+                        <Button Grid.Column="1" Style="{StaticResource SoftButton}" Content="浏览…"
+                                Width="78" Height="34" Margin="8,0,0,0"
+                                Click="BrowseWhisper_Click"
+                                AutomationProperties.AutomationId="BrowseWhisperButton" />
+                    </Grid>
+
+                    <TextBlock Text="GGML 模型文件（推荐 ggml-base.bin 或更大模型）" Style="{StaticResource FieldLabelStyle}"
+                               Margin="0,12,0,5" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="WhisperModelBox" AutomationProperties.Name="Whisper 模型路径"
+                                 AutomationProperties.AutomationId="WhisperModelBox" />
+                        <Button Grid.Column="1" Style="{StaticResource SoftButton}" Content="浏览…"
+                                Width="78" Height="34" Margin="8,0,0,0"
+                                Click="BrowseModel_Click"
+                                AutomationProperties.AutomationId="BrowseModelButton" />
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <TextBlock Text="语言" Style="{StaticResource FieldLabelStyle}"
+                                   VerticalAlignment="Center" />
+                        <ComboBox x:Name="LanguageBox" Width="140" Height="34" Margin="14,0,0,0"
+                                  Style="{StaticResource AppComboBox}" IsEditable="True"
+                                  AutomationProperties.Name="转写语言"
+                                  AutomationProperties.AutomationId="TranscriptionLanguageCombo" />
+                        <TextBlock Text="zh = 中文；auto = 自动检测" FontSize="11.5"
+                                   Foreground="{DynamicResource Ink3Brush}"
+                                   VerticalAlignment="Center" Margin="12,0,0,0" />
+                    </StackPanel>
+
+                    <TextBlock Text="程序路径和模型路径可填写绝对路径，或相对程序目录的路径。需要下载 whisper-cli.exe、其依赖 DLL 以及 GGML 模型（推荐 ggml-base.bin 或更大模型）。"
+                               FontSize="11" Foreground="{DynamicResource Ink3Brush}"
+                               TextWrapping="Wrap" LineHeight="18" Margin="0,8,0,0" />
+
+                    <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,16,0,0" />
+
+                    <TextBlock Text="敏感词替换规则" FontSize="13.5" FontWeight="SemiBold"
+                               Foreground="{DynamicResource InkBrush}" Margin="0,14,0,0" />
+                    <TextBlock Text="转写完成后应用到 SRT 字幕正文：按字面匹配，区分大小写，长词优先；“替换为”留空表示删除匹配文本。时间轴和序号不会被修改。"
+                               FontSize="12" Foreground="{DynamicResource Ink3Brush}"
+                               TextWrapping="Wrap" LineHeight="19" Margin="0,6,0,0" />
+
+                    <Border Background="{DynamicResource FieldBgBrush}"
+                            BorderBrush="{DynamicResource FieldLineBrush}" BorderThickness="1"
+                            CornerRadius="8" Padding="8" Margin="0,10,0,0">
+                        <Grid>
+                            <ScrollViewer MaxHeight="150" VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled">
+                                <ItemsControl x:Name="RulesItems">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,2,0,4">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="28" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="32" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBox Grid.Column="0" Height="32"
+                                                         Text="{Binding From, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                         AutomationProperties.Name="敏感词" />
+                                                <TextBlock Grid.Column="1" Text="→" FontSize="13"
+                                                           Foreground="{DynamicResource Ink3Brush}"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+                                                <TextBox Grid.Column="2" Height="32"
+                                                         Text="{Binding To, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                         AutomationProperties.Name="替换为" />
+                                                <Button Grid.Column="3" Style="{StaticResource IconButton}"
+                                                        Width="28" Height="28" Margin="4,0,0,0"
+                                                        Click="RemoveRule_Click" ToolTip="删除这条规则"
+                                                        AutomationProperties.Name="删除敏感词规则">
+                                                    <controls:Icon Data="{StaticResource IcoX}" Width="12" Height="12" />
+                                                </Button>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                            <TextBlock x:Name="EmptyRulesHint" Text="暂无敏感词规则"
+                                       FontSize="12" Foreground="{DynamicResource Ink4Brush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       IsHitTestVisible="False" />
+                        </Grid>
+                    </Border>
+                    <Button Style="{StaticResource LinkButton}" Content="+ 添加规则"
+                            HorizontalAlignment="Left" Margin="0,5,0,0"
+                            Click="AddRule_Click"
+                            AutomationProperties.AutomationId="AddSensitiveRuleButton" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <Border Grid.Row="2" Background="{DynamicResource SubtleBgBrush}"
+                    BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0"
+                    Padding="20,12,20,14">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource GhostButton}" Content="取消" Width="86" Height="38"
+                            IsCancel="True" Margin="0,0,8,0"
+                            AutomationProperties.AutomationId="TranscriptionSettingsCancelButton" />
+                    <Button x:Name="SaveButton" Style="{StaticResource PrimaryButton}" Content="保存设置"
+                            Width="112" Height="38" IsDefault="True" Click="Save_Click"
+                            AutomationProperties.AutomationId="TranscriptionSettingsSaveButton" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

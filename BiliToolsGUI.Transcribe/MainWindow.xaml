@@ -1,0 +1,366 @@
+<Window x:Class="BiliToolsGUI.Transcribe.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:BiliToolsGUI.Transcribe.Controls"
+        Title="Bili 批量转文字"
+        Width="1240" Height="820" MinWidth="1060" MinHeight="680"
+        Background="{DynamicResource BgBrush}"
+        FontFamily="Microsoft YaHei UI"
+        FontSize="13"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        Loaded="Window_Loaded"
+        StateChanged="Window_StateChanged"
+        Closing="Window_Closing">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="64" ResizeBorderThickness="6" GlassFrameThickness="0"
+                      CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="64" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{DynamicResource PanelBrush}"
+                BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1">
+            <Grid Margin="20,0,18,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Viewbox Width="34" Height="34">
+                        <Border Width="32" Height="32" CornerRadius="9"
+                                Background="{DynamicResource BlueBrush}">
+                            <TextBlock Text="T" Foreground="#FFFFFF" FontFamily="Segoe UI"
+                                       FontWeight="Bold" FontSize="20"
+                                       HorizontalAlignment="Center" VerticalAlignment="Top" />
+                        </Border>
+                    </Viewbox>
+                    <TextBlock Text="Bili 批量转文字" FontSize="19" FontWeight="Bold"
+                               Foreground="{DynamicResource InkBrush}" Margin="10,0,0,0"
+                               VerticalAlignment="Center" />
+                    <Border Width="1" Height="16" Background="{DynamicResource LineBrush}"
+                            Margin="10,0,10,0" VerticalAlignment="Center" />
+                    <TextBlock Text="缓存视频 · Whisper · SRT" FontSize="12"
+                               Foreground="{DynamicResource Ink3Brush}" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource SoftButton}" Command="{Binding SettingsCommand}"
+                            Height="34" Padding="11,0" Margin="0,0,10,0"
+                            WindowChrome.IsHitTestVisibleInChrome="True"
+                            ToolTip="配置 FFmpeg、Whisper 模型和敏感词替换规则"
+                            AutomationProperties.Name="转写设置"
+                            AutomationProperties.AutomationId="SettingsButton">
+                        <StackPanel Orientation="Horizontal">
+                            <controls:Icon Data="{StaticResource IcoSettings}" Width="14" Height="14"
+                                           Foreground="{DynamicResource Blue600Brush}" />
+                            <TextBlock Text="转写设置" FontSize="12" FontWeight="SemiBold"
+                                       Margin="6,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource CaptionButton}" Click="Minimize_Click"
+                            ToolTip="最小化" WindowChrome.IsHitTestVisibleInChrome="True"
+                            AutomationProperties.Name="最小化">
+                        <controls:Icon Data="{StaticResource IcoWinMin}" Width="12" Height="12"
+                                       StrokeThickness="1.4" />
+                    </Button>
+                    <Button Style="{StaticResource CaptionButton}" Click="Maximize_Click"
+                            ToolTip="最大化 / 还原" WindowChrome.IsHitTestVisibleInChrome="True"
+                            AutomationProperties.Name="最大化或还原">
+                        <Grid>
+                            <controls:Icon x:Name="MaximizeIcon" Data="{StaticResource IcoWinMax}"
+                                           Width="11" Height="11" StrokeThickness="1.4" />
+                            <controls:Icon x:Name="RestoreIcon" Data="{StaticResource IcoWinRestore}"
+                                           Width="12" Height="12" StrokeThickness="1.4"
+                                           Visibility="Collapsed" />
+                        </Grid>
+                    </Button>
+                    <Button Style="{StaticResource CaptionButtonClose}" Click="Close_Click"
+                            ToolTip="关闭" WindowChrome.IsHitTestVisibleInChrome="True"
+                            AutomationProperties.Name="关闭">
+                        <controls:Icon Data="{StaticResource IcoX}" Width="12" Height="12"
+                                       StrokeThickness="1.6" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="14,14,16,16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="{DynamicResource PanelBrush}"
+                    BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
+                    CornerRadius="11" Padding="12,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <Button Style="{StaticResource ChipButton}" Command="{Binding SelectCacheFolderCommand}"
+                                ToolTip="{Binding CacheRoot}" MaxWidth="330" Margin="0,0,8,0"
+                                AutomationProperties.Name="选择缓存目录"
+                                AutomationProperties.AutomationId="SelectCacheButton">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:Icon Data="{StaticResource IcoFolder}" Width="14" Height="14"
+                                               Foreground="{DynamicResource Ink3Brush}" Margin="0,0,7,0" />
+                                <TextBlock Text="缓存目录" FontSize="11.5"
+                                           Foreground="{DynamicResource Ink3Brush}"
+                                           VerticalAlignment="Center" Margin="0,0,6,0" />
+                                <TextBlock Text="{Binding CacheRootText}" FontSize="11.5"
+                                           Foreground="{DynamicResource Ink2Brush}"
+                                           FontFamily="Cascadia Mono,Consolas"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                           MaxWidth="170" />
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource ChipButton}" Command="{Binding SelectOutputFolderCommand}"
+                                ToolTip="{Binding OutputFolder}" MaxWidth="330"
+                                AutomationProperties.Name="选择输出目录"
+                                AutomationProperties.AutomationId="SelectOutputButton">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:Icon Data="{StaticResource IcoFolderOpen}" Width="14" Height="14"
+                                               Foreground="{DynamicResource Ink3Brush}" Margin="0,0,7,0" />
+                                <TextBlock Text="输出目录" FontSize="11.5"
+                                           Foreground="{DynamicResource Ink3Brush}"
+                                           VerticalAlignment="Center" Margin="0,0,6,0" />
+                                <TextBlock Text="{Binding OutputFolderText}" FontSize="11.5"
+                                           Foreground="{DynamicResource Ink2Brush}"
+                                           FontFamily="Cascadia Mono,Consolas"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                           MaxWidth="170" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource LinkButton}" Command="{Binding SelectAllCommand}"
+                                Content="全选" FontSize="12" Margin="0,0,4,0"
+                                AutomationProperties.AutomationId="SelectAllButton" />
+                        <Button Style="{StaticResource LinkButton}" Command="{Binding ClearSelectionCommand}"
+                                Content="取消全选" FontSize="12" Margin="0,0,8,0"
+                                AutomationProperties.AutomationId="ClearSelectionButton" />
+                        <Button Style="{StaticResource GhostButton}" Command="{Binding RefreshCommand}"
+                                Height="34" Padding="8,0"
+                                ToolTip="重新扫描缓存目录"
+                                AutomationProperties.Name="扫描缓存"
+                                AutomationProperties.AutomationId="RefreshButton">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:Icon Data="{StaticResource IcoReset}" Width="14" Height="14" />
+                                <TextBlock Text="扫描缓存" FontSize="12.5" Margin="5,0,0,0"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1" Style="{StaticResource PanelStyle}" Margin="0,12,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" BorderBrush="{DynamicResource LineBrush}"
+                            BorderThickness="0,0,0,1" Padding="18,14,18,12">
+                        <Grid>
+                            <TextBlock Text="缓存视频" FontSize="18" FontWeight="Bold"
+                                       Foreground="{DynamicResource InkBrush}" />
+                            <TextBlock Text="{Binding SummaryText}" FontSize="12"
+                                       Foreground="{DynamicResource Ink3Brush}"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                                       FontFamily="Cascadia Mono,Consolas" />
+                        </Grid>
+                    </Border>
+
+                    <ListBox Grid.Row="1" ItemsSource="{Binding Items}"
+                             Background="Transparent" BorderThickness="0"
+                             Padding="12,12,12,14"
+                             ItemContainerStyle="{StaticResource PlainListBoxItem}"
+                             HorizontalContentAlignment="Stretch"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             VirtualizingPanel.IsVirtualizing="True"
+                             VirtualizingPanel.VirtualizationMode="Recycling"
+                             AutomationProperties.AutomationId="VideoList">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource CardBgBrush}"
+                                        BorderBrush="{DynamicResource LineBrush}"
+                                        BorderThickness="1" CornerRadius="8"
+                                        Padding="12,11" Margin="0,0,0,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox Grid.Column="0" Style="{StaticResource AppCheckBox}"
+                                                  IsChecked="{Binding IsChecked, Mode=TwoWay}"
+                                                  IsEnabled="{Binding DataContext.IsIdle, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
+                                                  VerticalAlignment="Top" Margin="0,2,12,0"
+                                                  AutomationProperties.Name="选择该视频" />
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding TitleDisplay}" FontSize="14"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource InkBrush}"
+                                                       TextWrapping="NoWrap"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                                <TextBlock Text="{Binding SourceText}" FontSize="11.5"
+                                                           Foreground="{DynamicResource Ink3Brush}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="  ·  输出：" FontSize="11.5"
+                                                           Foreground="{DynamicResource Ink4Brush}" />
+                                                <TextBlock Text="{Binding OutputFileName}" FontSize="11.5"
+                                                           Foreground="{DynamicResource Ink3Brush}"
+                                                           FontFamily="Cascadia Mono,Consolas"
+                                                           TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+
+                                            <ProgressBar Style="{StaticResource ThinProgress}"
+                                                         Minimum="0" Maximum="1"
+                                                         Value="{Binding Progress, Mode=OneWay}"
+                                                         Margin="0,9,0,0"
+                                                         Visibility="{Binding ProgressVisibility}" />
+                                            <Grid Margin="0,7,0,0">
+                                                <TextBlock Text="{Binding PhaseText}" FontSize="11.5"
+                                                           Foreground="{DynamicResource Ink2Brush}"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           Margin="0,0,64,0" />
+                                                <TextBlock Text="{Binding ProgressPercentText}"
+                                                           FontSize="11.5" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource Blue600Brush}"
+                                                           HorizontalAlignment="Right"
+                                                           FontFamily="Cascadia Mono,Consolas"
+                                                           Visibility="{Binding ProgressVisibility}" />
+                                            </Grid>
+                                            <TextBlock Text="{Binding EventText}" FontSize="11"
+                                                       Foreground="{DynamicResource Ink3Brush}"
+                                                       TextTrimming="CharacterEllipsis" Margin="0,4,0,0"
+                                                       ToolTip="{Binding EventText}"
+                                                       Visibility="{Binding EventVisibility}" />
+                                            <TextBlock Text="{Binding ErrorText}" FontSize="11.5"
+                                                       Foreground="{DynamicResource CoralInkBrush}"
+                                                       TextWrapping="Wrap" Margin="0,5,0,0"
+                                                       Visibility="{Binding ErrorVisibility}" />
+                                            <TextBlock Text="{Binding OutputPath}" FontSize="11"
+                                                       Foreground="{DynamicResource GreenInkBrush}"
+                                                       FontFamily="Cascadia Mono,Consolas"
+                                                       TextTrimming="CharacterEllipsis" Margin="0,5,0,0"
+                                                       ToolTip="{Binding OutputPath}"
+                                                       Visibility="{Binding OutputVisibility}" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="2" Text="{Binding StatusText}"
+                                                   FontSize="11.5" FontWeight="SemiBold"
+                                                   VerticalAlignment="Top" Margin="12,2,0,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground"
+                                                            Value="{DynamicResource Ink3Brush}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Status}" Value="Processing">
+                                                            <Setter Property="Foreground"
+                                                                    Value="{DynamicResource Blue600Brush}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Status}" Value="Completed">
+                                                            <Setter Property="Foreground"
+                                                                    Value="{DynamicResource GreenInkBrush}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Status}" Value="Failed">
+                                                            <Setter Property="Foreground"
+                                                                    Value="{DynamicResource CoralInkBrush}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <Grid Grid.Row="1" Visibility="{Binding EmptyVisibility}"
+                          Background="{DynamicResource PanelBrush}">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Border Width="64" Height="64" CornerRadius="32"
+                                    Background="{DynamicResource BlueSoftBrush}">
+                                <controls:Icon Data="{StaticResource IcoInbox}" Width="28" Height="28"
+                                               Foreground="{DynamicResource Blue600Brush}" />
+                            </Border>
+                            <TextBlock Text="{Binding EmptyTitle}" FontSize="18" FontWeight="Bold"
+                                       Foreground="{DynamicResource InkBrush}"
+                                       HorizontalAlignment="Center" Margin="0,14,0,0" />
+                            <TextBlock Text="{Binding EmptyDesc}" FontSize="12.5"
+                                       Foreground="{DynamicResource Ink3Brush}"
+                                       HorizontalAlignment="Center" Margin="0,8,0,0"
+                                       TextAlignment="Center" TextWrapping="Wrap"
+                                       MaxWidth="420" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2" Background="{DynamicResource PanelBrush}"
+                    BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
+                    CornerRadius="11" Padding="16,12" Margin="0,12,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Text="转写进度" FontSize="14" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource InkBrush}" />
+                        <TextBlock Text="{Binding FooterMessage}" FontSize="11.5"
+                                   Foreground="{DynamicResource Ink3Brush}" Margin="0,3,0,0"
+                                   TextTrimming="CharacterEllipsis" ToolTip="{Binding FooterMessage}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource LinkButton}"
+                                Command="{Binding OpenOutputFolderCommand}"
+                                Margin="0,0,8,0" AutomationProperties.Name="打开输出目录">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:Icon Data="{StaticResource IcoFolderOpen}" Width="13"
+                                               Height="13" Margin="0,0,4,0" />
+                                <TextBlock Text="打开输出目录" FontSize="12" />
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource SoftButton}" Content="停止"
+                                Command="{Binding StopCommand}"
+                                Visibility="{Binding StopVisibility}"
+                                Height="36" Padding="14,0" Margin="0,0,8,0"
+                                AutomationProperties.Name="停止转写" />
+                        <Button Style="{StaticResource PrimaryButton}" Command="{Binding StartCommand}"
+                                Height="38" Padding="16,0"
+                                AutomationProperties.Name="开始转写"
+                                AutomationProperties.AutomationId="StartButton">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:Icon Data="{StaticResource IcoPlay}" Filled="True"
+                                               Width="13" Height="13" />
+                                <TextBlock Text="{Binding StartButtonLabel}" FontSize="13"
+                                           FontWeight="SemiBold" Margin="6,0,0,0"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

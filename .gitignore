@@ -6,6 +6,8 @@
 !/THIRD_PARTY_NOTICES.md
 !/BiliToolsGUI.Wpf.sln
 !/BiliToolsGUI.Wpf/
+!/BiliToolsGUI.Transcribe.sln
+!/BiliToolsGUI.Transcribe/
 
 # Local build output and user-specific files
 /BiliToolsGUI.Wpf/bin/
@@ -13,5 +15,12 @@
 /BiliToolsGUI.Wpf/.vs/
 /BiliToolsGUI.Wpf/config.json
 /BiliToolsGUI.Wpf/ffmpeg.exe
+
+# Standalone transcription project
+/BiliToolsGUI.Transcribe/bin/
+/BiliToolsGUI.Transcribe/obj/
+/BiliToolsGUI.Transcribe/.vs/
+/BiliToolsGUI.Transcribe/transcribe-config.json
+/BiliToolsGUI.Transcribe/ffmpeg.exe
 *.user
 *.suo

@@ -8,6 +8,10 @@
 
 作者 B 站主页：<https://space.bilibili.com/1437053299>
 
+## 相关项目
+
+- [BiliToolsGUI.Transcribe](BiliToolsGUI.Transcribe/README.md)：独立的 B 站缓存视频批量转文字工具，提取音频并用 Whisper 生成 SRT，支持敏感词替换。与主程序相互独立，主程序原有处理逻辑不变。
+
 ## 功能特性
 
 - 浏览、搜索、筛选和批量勾选本地缓存视频

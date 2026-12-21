@@ -1,0 +1,14 @@
+{
+  "CacheRoot": "D:\\BiliCache",
+  "OutputFolder": "D:\\BiliSubtitles",
+  "FfmpegExecutable": "ffmpeg.exe",
+  "WhisperExecutable": "whisper-cli.exe",
+  "WhisperModel": "models\\ggml-base.bin",
+  "Language": "zh",
+  "SensitiveWordRules": [
+    {
+      "From": "敏感词",
+      "To": "***"
+    }
+  ]
+}
